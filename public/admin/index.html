@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>NAUMAN — Studio Admin</title>
+    <style>
+      :root {
+        --bg: #0c0b0c;
+        --panel: #151317;
+        --panel-2: #1c1920;
+        --fg: #f3efe8;
+        --muted: rgba(243, 239, 232, 0.58);
+        --border: rgba(243, 239, 232, 0.14);
+        --crimson: #9e1b1e;
+        --crimson-b: #c52a2e;
+        --cobalt: #3458c5;
+        --peri: #9fb3ff;
+        --lime: #d8e27a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 18% 12%, rgba(52, 88, 197, 0.2), transparent 45%),
+          radial-gradient(circle at 84% 8%, rgba(158, 27, 30, 0.22), transparent 42%),
+          var(--bg);
+        color: var(--fg);
+        font-family: -apple-system, BlinkMacSystemFont, "Space Grotesk", "Segoe UI", sans-serif;
+        line-height: 1.45;
+      }
+      code {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 1px 6px;
+        border-radius: 5px;
+        font-size: 0.92em;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 14px 24px;
+        background: rgba(12, 11, 12, 0.88);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .rec {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--crimson-b);
+        box-shadow: 0 0 10px rgba(197, 42, 46, 0.9);
+      }
+      .badge {
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(216, 226, 122, 0.45);
+        color: var(--lime);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+      }
+      .badge.is-github {
+        border-color: rgba(159, 179, 255, 0.5);
+        color: var(--peri);
+      }
+      .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      button, .btn-link {
+        cursor: pointer;
+        font: inherit;
+        font-size: 12.5px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--panel-2);
+        color: var(--fg);
+        text-decoration: none;
+        transition: all 0.18s ease;
+      }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      button:hover:not(:disabled), .btn-link:hover { border-color: rgba(255, 255, 255, 0.36); }
+      .btn-save {
+        background: var(--crimson);
+        border-color: var(--crimson);
+        color: #fff;
+        font-weight: 600;
+        padding: 8px 18px;
+      }
+      .btn-save:hover:not(:disabled) { background: var(--crimson-b); border-color: var(--crimson-b); }
+      .btn-danger { color: #ff8c8f; border-color: rgba(197, 42, 46, 0.38); }
+      .btn-danger:hover:not(:disabled) { background: var(--crimson); color: #fff; }
+      .btn-sm { padding: 5px 10px; font-size: 11px; }
+
+      /* Login Screen */
+      .login-wrap {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .login-card {
+        width: min(460px, 100%);
+        background: rgba(21, 19, 23, 0.92);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 32px;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62);
+        backdrop-filter: blur(18px);
+      }
+      .login-title {
+        margin: 14px 0 6px;
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .login-sub {
+        margin: 0 0 22px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .login-error {
+        margin: 10px 0 0;
+        padding: 9px 12px;
+        border-radius: 8px;
+        background: rgba(197, 42, 46, 0.16);
+        border: 1px solid rgba(197, 42, 46, 0.45);
+        color: #ffb1b3;
+        font-size: 12.5px;
+      }
+      .login-foot {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        font-size: 12px;
+        color: var(--muted);
+        display: grid;
+        gap: 6px;
+      }
+      .login-foot a { color: var(--peri); }
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .checkbox-row input { width: auto; }
+
+      /* Editor Shell */
+      .shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 24px 20px 80px;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 14px;
+      }
+      .tab {
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .tab.is-active {
+        background: var(--fg);
+        color: var(--bg);
+        border-color: var(--fg);
+        font-weight: 600;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .card-title { font-size: 16px; font-weight: 600; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      @media (max-width: 780px) {
+        .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      }
+      .field { display: flex; flex-direction: column; gap: 5px; }
+      .field--full { grid-column: 1 / -1; }
+      label {
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      input, textarea, select {
+        width: 100%;
+        background: #0e0c10;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--fg);
+        font: inherit;
+        font-size: 13.5px;
+        padding: 9px 11px;
+        outline: none;
+      }
+      input:focus, textarea:focus, select:focus { border-color: var(--peri); }
+      textarea { min-height: 76px; resize: vertical; }
+      .media-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .thumb {
+        width: 112px;
+        height: 68px;
+        border-radius: 6px;
+        object-fit: cover;
+        background: #070607;
+        border: 1px solid var(--border);
+      }
+      .vimeo-status {
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 10.5px;
+        color: var(--lime);
+        margin-top: 2px;
+      }
+      .vimeo-status.is-empty { color: var(--muted); }
+      .vimeo-status.is-bad { color: #ff8c8f; }
+      .hint { font-size: 12.5px; color: var(--muted); margin: 0 0 18px; }
+      .hint a { color: var(--peri); }
+      .status-banner {
+        margin-bottom: 18px;
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 1px solid rgba(159, 179, 255, 0.35);
+        background: rgba(52, 88, 197, 0.14);
+        font-size: 12.5px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .status-banner a { color: var(--lime); text-decoration: none; font-weight: 600; }
+      .toast {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 40;
+        padding: 12px 18px;
+        border-radius: 10px;
+        background: var(--crimson);
+        color: #fff;
+        font-size: 13px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+        opacity: 0;
+        transform: translateY(12px);
+        transition: all 0.25s ease;
+        pointer-events: none;
+      }
+      .toast.is-show { opacity: 1; transform: translateY(0); }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <!-- Login View (Live GitHub Pages Mode) -->
+    <div id="loginView" class="login-wrap hidden">
+      <form id="loginForm" class="login-card">
+        <div class="brand">
+          <span class="rec"></span>
+          <span>NAUMAN · STUDIO ADMIN</span>
+        </div>
+        <h1 class="login-title">Sign in to edit</h1>
+        <p class="login-sub">
+          Authenticate with a GitHub Fine-grained Personal Access Token scoped to
+          <code>niveaaa/niveaaa.in</code>. Changes commit directly to <code>main</code> and auto-deploy.
+        </p>
+
+        <div class="field" style="margin-bottom: 12px;">
+          <label for="tokenInput">GitHub Personal Access Token</label>
+          <input
+            id="tokenInput"
+            type="password"
+            autocomplete="current-password"
+            placeholder="github_pat_..."
+            required
+          />
+        </div>
+
+        <label class="checkbox-row">
+          <input id="rememberInput" type="checkbox" checked />
+          <span>Remember token in this browser</span>
+        </label>
+
+        <button id="loginBtn" type="submit" class="btn-save" style="width: 100%; margin-top: 18px; padding: 11px;">
+          Connect &amp; Open Studio
+        </button>
+
+        <div id="loginError" class="login-error hidden"></div>
+
+        <div class="login-foot">
+          <span>
+            Need a token? GitHub →
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">
+              Create fine-grained token
+            </a>
+          </span>
+          <span>Repository access: <strong>Only select repositories → niveaaa/niveaaa.in</strong></span>
+          <span>Permissions: <strong>Contents → Read and write</strong></span>
+          <a href="../" style="margin-top: 4px;">← Back to portfolio</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Main Studio Editor -->
+    <div id="appView" class="hidden">
+      <header>
+        <div class="brand">
+          <span class="rec"></span>
+          <span>NAUMAN · STUDIO</span>
+          <span id="modeBadge" class="badge">LOCAL</span>
+        </div>
+        <div class="actions">
+          <a href="../" class="btn-link">← View Portfolio</a>
+          <button id="reloadBtn" type="button">Reload</button>
+          <button id="logoutBtn" type="button" class="hidden">Sign Out</button>
+          <button id="saveBtn" type="button" class="btn-save">Save Changes</button>
+        </div>
+      </header>
+
+      <main class="shell">
+        <p id="modeHint" class="hint"></p>
+        <div id="publishBanner" class="status-banner hidden">
+          <span id="publishBannerText"></span>
+          <a href="https://github.com/niveaaa/niveaaa.in/actions" target="_blank" rel="noreferrer">
+            Watch deploy →
+          </a>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-tab="projects">Selected Cuts (Videos)</button>
+          <button class="tab" data-tab="profile">Profile &amp; Showreel</button>
+          <button class="tab" data-tab="contact">Contact Sheet</button>
+          <button class="tab" data-tab="craft">Craft Chapters</button>
+        </div>
+
+        <section id="panel"></section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+      const REPO = 'niveaaa/niveaaa.in';
+      const BRANCH = 'main';
+      const CONTENT_FILE = 'public/data/content.json';
+      const IMAGES_DIR = 'public/images';
+      const TOKEN_KEY = 'nauman_studio_gh_token';
+
+      let mode = 'github'; // 'local' | 'github'
+      let token = '';
+      let contentSha = '';
+      let state = null;
+      let imagesList = [];
+      let activeTab = 'projects';
+      let dirty = false;
+
+      const loginView = document.getElementById('loginView');
+      const appView = document.getElementById('appView');
+      const loginForm = document.getElementById('loginForm');
+      const loginBtn = document.getElementById('loginBtn');
+      const loginError = document.getElementById('loginError');
+      const tokenInput = document.getElementById('tokenInput');
+      const rememberInput = document.getElementById('rememberInput');
+      const modeBadge = document.getElementById('modeBadge');
+      const modeHint = document.getElementById('modeHint');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const publishBanner = document.getElementById('publishBanner');
+      const publishBannerText = document.getElementById('publishBannerText');
+      const panel = document.getElementById('panel');
+      const saveBtn = document.getElementById('saveBtn');
+      const toastEl = document.getElementById('toast');
+
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(() => toastEl.classList.remove('is-show'), 3000);
+      }
+
+      function markDirty() {
+        dirty = true;
+        saveBtn.textContent = (mode === 'local' ? 'Save Changes' : 'Publish to Site') + ' *';
+      }
+
+      function resetSaveLabel() {
+        dirty = false;
+        saveBtn.textContent = mode === 'local' ? 'Save Changes' : 'Publish to Site';
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function base64ToUtf8(b64) {
+        const clean = b64.replace(/\s+/g, '');
+        const bin = atob(clean);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function resolvePreviewSrc(p) {
+        if (!p) return '';
+        if (/^(https?:)?\/\//.test(p) || p.startsWith('data:')) return p;
+        return '../' + p.replace(/^\/+/, '');
+      }
+
+      function checkVimeo(raw) {
+        const s = (raw || '').trim();
+        if (!s) return { kind: 'empty', text: 'Blank — Screening Room opens Grade Lab still preview' };
+        if (/^\d{6,12}$/.test(s)) return { kind: 'ok', text: '✓ Valid Vimeo ID: ' + s };
+        try {
+          const u = new URL(s.startsWith('http') ? s : 'https://' + s);
+          if (!u.hostname.toLowerCase().endsWith('vimeo.com')) throw 0;
+          const id = u.pathname.split('/').filter(Boolean).find((p) => /^\d{6,12}$/.test(p));
+          if (!id) throw 0;
+          return { kind: 'ok', text: '✓ Vimeo embed ready (ID ' + id + ')' };
+        } catch {
+          return { kind: 'bad', text: '⚠ Enter a Vimeo URL like https://vimeo.com/123456789' };
+        }
+      }
+
+      async function ghFetch(path, options = {}) {
+        const res = await fetch(`https://api.github.com${path}`, {
+          ...options,
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${token}`,
+            'X-GitHub-Api-Version': '2022-11-28',
+            ...(options.headers || {}),
+          },
+        });
+        const text = await res.text();
+        let data = null;
+        try { data = text ? JSON.parse(text) : null; } catch {}
+        if (!res.ok) {
+          const msg = data?.message || `GitHub API error (${res.status})`;
+          throw new Error(msg);
+        }
+        return data;
+      }
+
+      async function detectLocalMode() {
+        try {
+          const res = await fetch('/__studio/content', { cache: 'no-store' });
+          const ct = res.headers.get('content-type') || '';
+          return res.ok && ct.includes('application/json');
+        } catch {
+          return false;
+        }
+      }
+
+      async function loadLocal() {
+        const [cRes, iRes] = await Promise.all([
+          fetch('/__studio/content', { cache: 'no-store' }),
+          fetch('/__studio/images', { cache: 'no-store' }),
+        ]);
+        state = await cRes.json();
+        imagesList = (await iRes.json()).images || [];
+        modeBadge.textContent = 'LOCAL DEV';
+        modeBadge.className = 'badge';
+        logoutBtn.classList.add('hidden');
+        modeHint.innerHTML = 'Running locally — saves write directly to <code>public/data/content.json</code> and uploads go to <code>public/images/</code>. Portfolio tab auto-reloads.';
+        resetSaveLabel();
+        loginView.classList.add('hidden');
+        appView.classList.remove('hidden');
+        render();
+      }
+
+      async function loadGitHub() {
+        const [fileData, dirData] = await Promise.all([
+          ghFetch(`/repos/${REPO}/contents/${CONTENT_FILE}?ref=${encodeURIComponent(BRANCH)}`),
+          ghFetch(`/repos/${REPO}/contents/${IMAGES_DIR}?ref=${encodeURIComponent(BRANCH)}`).catch(() => []),
+        ]);
+        contentSha = fileData.sha;
+        state = JSON.parse(base64ToUtf8(fileData.content));
+        imagesList = Array.isArray(dirData)
+          ? dirData
+              .filter((f) => f.type === 'file' && /\.(jpe?g|png|webp|gif|avif)$/i.test(f.name))
+              .map((f) => `/images/${f.name}`)
+              .sort()
+          : [];
+        modeBadge.textContent = 'GITHUB · LIVE';
+        modeBadge.className = 'badge is-github';
+        logoutBtn.classList.remove('hidden');
+        modeHint.innerHTML = `Connected to <code>${REPO}</code> (<code>${BRANCH}</code>). Clicking <strong>Publish to Site</strong> commits directly to GitHub and triggers Pages auto-deploy (~30–60s).`;
+        resetSaveLabel();
+        loginView.classList.add('hidden');
+        appView.classList.remove('hidden');
+        render();
+      }
+
+      async function saveAll() {
+        saveBtn.disabled = true;
+        saveBtn.textContent = mode === 'local' ? 'Saving...' : 'Publishing...';
+        try {
+          if (mode === 'local') {
+            const res = await fetch('/__studio/content', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(state),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Could not save locally');
+            toast('Saved to public/data/content.json ✓');
+          } else {
+            const latest = await ghFetch(
+              `/repos/${REPO}/contents/${CONTENT_FILE}?ref=${encodeURIComponent(BRANCH)}`
+            );
+            contentSha = latest.sha;
+            const pretty = JSON.stringify(state, null, 2) + '\n';
+            const result = await ghFetch(`/repos/${REPO}/contents/${CONTENT_FILE}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                message: 'Update portfolio content via Studio Admin',
+                content: utf8ToBase64(pretty),
+                sha: contentSha,
+                branch: BRANCH,
+              }),
+            });
+            contentSha = result.content?.sha || contentSha;
+            publishBannerText.textContent = `Published to ${REPO} (${BRANCH}) — GitHub Pages rebuilds automatically in ~30–60 seconds.`;
+            publishBanner.classList.remove('hidden');
+            toast('Published to GitHub ✓');
+          }
+          resetSaveLabel();
+        } catch (err) {
+          toast('Save failed: ' + err.message);
+          saveBtn.textContent = (mode === 'local' ? 'Save Changes' : 'Publish to Site') + ' *';
+        } finally {
+          saveBtn.disabled = false;
+        }
+      }
+
+      async function uploadImage(file, onDone) {
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const safeName = file.name
+              .toLowerCase()
+              .replace(/[^a-z0-9._-]+/g, '-');
+            if (mode === 'local') {
+              const res = await fetch('/__studio/upload', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ filename: safeName, dataUrl: reader.result }),
+              });
+              const data = await res.json();
+              if (!res.ok) throw new Error(data.error || 'Upload failed');
+              if (!imagesList.includes(data.path)) imagesList.unshift(data.path);
+              onDone(data.path);
+              toast('Uploaded ' + data.path);
+            } else {
+              const b64 = String(reader.result).split(',')[1];
+              const repoPath = `${IMAGES_DIR}/${safeName}`;
+              let existingSha;
+              try {
+                const ex = await ghFetch(`/repos/${REPO}/contents/${repoPath}?ref=${encodeURIComponent(BRANCH)}`);
+                existingSha = ex.sha;
+              } catch {}
+              await ghFetch(`/repos/${REPO}/contents/${repoPath}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  message: `Upload ${safeName} via Studio Admin`,
+                  content: b64,
+                  branch: BRANCH,
+                  ...(existingSha ? { sha: existingSha } : {}),
+                }),
+              });
+              const publicPath = `/images/${safeName}`;
+              if (!imagesList.includes(publicPath)) imagesList.unshift(publicPath);
+              onDone(publicPath);
+              toast('Committed ' + publicPath);
+            }
+          } catch (err) {
+            toast('Upload failed: ' + err.message);
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function el(tag, attrs = {}, children = []) {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (k === 'class') node.className = v;
+          else if (k === 'text') node.textContent = v;
+          else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+          else node.setAttribute(k, v);
+        }
+        for (const c of children) {
+          if (c) node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+        }
+        return node;
+      }
+
+      function inputField(labelText, value, onInput, { type = 'text', full = false, placeholder = '' } = {}) {
+        const inp = el(type === 'textarea' ? 'textarea' : 'input', {
+          placeholder,
+          ...(type !== 'textarea' ? { type } : {}),
+        });
+        inp.value = value ?? '';
+        inp.addEventListener('input', (e) => {
+          onInput(e.target.value);
+          markDirty();
+        });
+        return el('div', { class: 'field' + (full ? ' field--full' : '') }, [
+          el('label', { text: labelText }),
+          inp,
+        ]);
+      }
+
+      function selectField(labelText, value, options, onChange) {
+        const sel = el('select');
+        options.forEach((opt) => {
+          const o = el('option', { value: opt, text: opt });
+          if (opt === value) o.selected = true;
+          sel.appendChild(o);
+        });
+        sel.addEventListener('change', (e) => {
+          onChange(e.target.value);
+          markDirty();
+        });
+        return el('div', { class: 'field' }, [el('label', { text: labelText }), sel]);
+      }
+
+      function imagePicker(labelText, value, onSet) {
+        const preview = el('img', { class: 'thumb', src: resolvePreviewSrc(value) });
+        const sel = el('select');
+        sel.style.flex = '1';
+        sel.style.minWidth = '200px';
+        imagesList.forEach((imgPath) => {
+          const o = el('option', { value: imgPath, text: imgPath });
+          if (imgPath === value) o.selected = true;
+          sel.appendChild(o);
+        });
+        if (value && !imagesList.includes(value)) {
+          const o = el('option', { value, text: value });
+          o.selected = true;
+          sel.prepend(o);
+        }
+        sel.addEventListener('change', (e) => {
+          preview.src = resolvePreviewSrc(e.target.value);
+          onSet(e.target.value);
+          markDirty();
+        });
+        const fileInp = el('input', { type: 'file', accept: 'image/*' });
+        fileInp.style.display = 'none';
+        fileInp.addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          uploadImage(f, (newPath) => {
+            onSet(newPath);
+            markDirty();
+            render();
+          });
+        });
+        const uploadBtn = el('button', {
+          type: 'button',
+          class: 'btn-sm',
+          text: mode === 'local' ? 'Upload Image' : 'Upload to GitHub',
+          onclick: () => fileInp.click(),
+        });
+        return el('div', { class: 'field field--full' }, [
+          el('label', { text: labelText }),
+          el('div', { class: 'media-row' }, [preview, sel, uploadBtn, fileInp]),
+        ]);
+      }
+
+      function renderProjects() {
+        const wrap = el('div');
+        wrap.appendChild(
+          el('div', { style: 'margin-bottom:16px;' }, [
+            el('button', {
+              type: 'button',
+              class: 'btn-save',
+              text: '+ Add Video Project',
+              onclick: () => {
+                const nextNum = String(state.projects.length + 1).padStart(2, '0');
+                state.projects.unshift({
+                  id: 'cut-' + Date.now(),
+                  index: nextNum,
+                  title: 'New Project',
+                  subtitle: 'Music Video',
+                  client: 'Client Name',
+                  director: state.profile.displayName || 'Nauman',
+                  category: 'Music Video',
+                  year: String(new Date().getFullYear()),
+                  runtime: '02:30',
+                  durationSec: 150,
+                  fps: 24,
+                  aspect: '16:9',
+                  format: '4K Digital',
+                  role: 'Editor & Colorist',
+                  suite: ['Premiere Pro', 'DaVinci Resolve'],
+                  accent: '#9E1B1E',
+                  image: imagesList[0] || '/images/cut-crimson-velvet.jpg',
+                  videoUrl: '',
+                  synopsis: '',
+                  notes: '',
+                  cutMarkers: [0.15, 0.35, 0.58, 0.8],
+                  tags: ['Edit'],
+                  featuredSpan: 'standard',
+                });
+                markDirty();
+                render();
+              },
+            }),
+          ])
+        );
+
+        state.projects.forEach((p, idx) => {
+          const status = checkVimeo(p.videoUrl);
+          const statusEl = el('div', {
+            class: 'vimeo-status ' + (status.kind === 'ok' ? '' : status.kind === 'empty' ? 'is-empty' : 'is-bad'),
+            text: status.text,
+          });
+          const vimeoInp = el('input', {
+            type: 'text',
+            placeholder: 'https://vimeo.com/123456789 or unlisted hash link',
+          });
+          vimeoInp.value = p.videoUrl || '';
+          vimeoInp.addEventListener('input', (e) => {
+            p.videoUrl = e.target.value;
+            const st = checkVimeo(p.videoUrl);
+            statusEl.textContent = st.text;
+            statusEl.className = 'vimeo-status ' + (st.kind === 'ok' ? '' : st.kind === 'empty' ? 'is-empty' : 'is-bad');
+            markDirty();
+          });
+
+          const head = el('div', { class: 'card-head' }, [
+            el('div', { class: 'card-title', text: `CUT ${p.index} — ${p.title}` }),
+            el('div', { class: 'actions' }, [
+              idx > 0 && el('button', {
+                type: 'button',
+                class: 'btn-sm',
+                text: '↑',
+                onclick: () => {
+                  const t = state.projects[idx - 1];
+                  state.projects[idx - 1] = p;
+                  state.projects[idx] = t;
+                  markDirty();
+                  render();
+                },
+              }),
+              idx < state.projects.length - 1 && el('button', {
+                type: 'button',
+                class: 'btn-sm',
+                text: '↓',
+                onclick: () => {
+                  const t = state.projects[idx + 1];
+                  state.projects[idx + 1] = p;
+                  state.projects[idx] = t;
+                  markDirty();
+                  render();
+                },
+              }),
+              el('button', {
+                type: 'button',
+                class: 'btn-sm btn-danger',
+                text: 'Delete',
+                onclick: () => {
+                  if (!confirm(`Delete "${p.title}"?`)) return;
+                  state.projects.splice(idx, 1);
+                  markDirty();
+                  render();
+                },
+              }),
+            ]),
+          ]);
+
+          const body = el('div', { class: 'grid-3' }, [
+            el('div', { class: 'field field--full' }, [
+              el('label', { text: 'Vimeo Video URL (Public / Unlisted / ID)' }),
+              vimeoInp,
+              statusEl,
+            ]),
+            imagePicker('Thumbnail Still', p.image, (v) => (p.image = v)),
+            inputField('Cut #', p.index, (v) => (p.index = v)),
+            inputField('Title', p.title, (v) => (p.title = v)),
+            inputField('Subtitle', p.subtitle, (v) => (p.subtitle = v)),
+            selectField('Category', p.category, ['Music Video', 'Editorial', 'Commercial', 'Experimental'], (v) => (p.category = v)),
+            selectField('Grid Span', p.featuredSpan || 'standard', ['wide', 'standard'], (v) => (p.featuredSpan = v)),
+            inputField('Year', p.year, (v) => (p.year = v)),
+            inputField('Client', p.client, (v) => (p.client = v)),
+            inputField('Director', p.director, (v) => (p.director = v)),
+            inputField('Role', p.role, (v) => (p.role = v)),
+            inputField('Runtime (MM:SS)', p.runtime, (v) => (p.runtime = v)),
+            inputField('Aspect Ratio', p.aspect, (v) => (p.aspect = v)),
+            inputField('Format / Camera', p.format, (v) => (p.format = v)),
+            inputField('Software (comma-separated)', (p.suite || []).join(', '), (v) => {
+              p.suite = v.split(',').map((s) => s.trim()).filter(Boolean);
+            }),
+            inputField('Tags (comma-separated)', (p.tags || []).join(', '), (v) => {
+              p.tags = v.split(',').map((s) => s.trim()).filter(Boolean);
+            }),
+            inputField('Accent Hex', p.accent, (v) => (p.accent = v)),
+            inputField('Synopsis', p.synopsis, (v) => (p.synopsis = v), { type: 'textarea', full: true }),
+            inputField("Editor's Note", p.notes, (v) => (p.notes = v), { type: 'textarea', full: true }),
+          ]);
+
+          wrap.appendChild(el('div', { class: 'card' }, [head, body]));
+        });
+
+        return wrap;
+      }
+
+      function renderProfile() {
+        const pr = state.profile;
+        const wrap = el('div');
+        wrap.appendChild(
+          el('div', { class: 'card' }, [
+            el('div', { class: 'card-head' }, [
+              el('div', { class: 'card-title', text: 'Profile, Contact & Master Showreel' }),
+            ]),
+            el('div', { class: 'grid-2' }, [
+              imagePicker('Hero Portrait Image', pr.portrait, (v) => (pr.portrait = v)),
+              inputField('Master Showreel Vimeo URL', pr.showreelUrl, (v) => (pr.showreelUrl = v), {
+                full: true,
+                placeholder: 'https://vimeo.com/123456789',
+              }),
+              inputField('Wordmark (All Caps)', pr.moniker, (v) => (pr.moniker = v)),
+              inputField('Display Name', pr.displayName, (v) => (pr.displayName = v)),
+              inputField('Location', pr.location, (v) => (pr.location = v)),
+              inputField('Poster Location Stamp', pr.locationShort, (v) => (pr.locationShort = v)),
+              inputField('Email', pr.email, (v) => (pr.email = v)),
+              inputField('Availability Badge', pr.availability, (v) => (pr.availability = v)),
+              inputField('Reel Year', pr.reelYear, (v) => (pr.reelYear = v)),
+              inputField('Reel Duration', pr.reelDuration, (v) => (pr.reelDuration = v)),
+              inputField('Tagline', pr.tagline, (v) => (pr.tagline = v), { full: true }),
+              inputField('Marquee Clients (comma-separated)', (pr.credits || []).join(', '), (v) => {
+                pr.credits = v.split(',').map((s) => s.trim()).filter(Boolean);
+              }, { type: 'textarea', full: true }),
+            ]),
+          ])
+        );
+
+        const socialsCard = el('div', { class: 'card' }, [
+          el('div', { class: 'card-head' }, [
+            el('div', { class: 'card-title', text: 'Social Links' }),
+            el('button', {
+              type: 'button',
+              class: 'btn-sm',
+              text: '+ Add Link',
+              onclick: () => {
+                pr.socials = pr.socials || [];
+                pr.socials.push({ label: 'Vimeo', handle: '@nauman', href: 'https://vimeo.com/' });
+                markDirty();
+                render();
+              },
+            }),
+          ]),
+        ]);
+        (pr.socials || []).forEach((s, idx) => {
+          socialsCard.appendChild(
+            el('div', { class: 'grid-3', style: 'margin-bottom:12px;align-items:end;' }, [
+              inputField('Label', s.label, (v) => (s.label = v)),
+              inputField('Handle', s.handle, (v) => (s.handle = v)),
+              el('div', { class: 'media-row', style: 'flex-wrap:nowrap;' }, [
+                inputField('URL', s.href, (v) => (s.href = v)),
+                el('button', {
+                  type: 'button',
+                  class: 'btn-sm btn-danger',
+                  text: '×',
+                  onclick: () => {
+                    pr.socials.splice(idx, 1);
+                    markDirty();
+                    render();
+                  },
+                }),
+              ]),
+            ])
+          );
+        });
+        wrap.appendChild(socialsCard);
+        return wrap;
+      }
+
+      function renderContact() {
+        const wrap = el('div');
+        state.contactFrames.forEach((f, idx) => {
+          wrap.appendChild(
+            el('div', { class: 'card' }, [
+              el('div', { class: 'card-head' }, [
+                el('div', { class: 'card-title', text: `${f.frameNo} — ${f.label}` }),
+                el('button', {
+                  type: 'button',
+                  class: 'btn-sm btn-danger',
+                  text: 'Remove',
+                  onclick: () => {
+                    state.contactFrames.splice(idx, 1);
+                    markDirty();
+                    render();
+                  },
+                }),
+              ]),
+              el('div', { class: 'grid-3' }, [
+                imagePicker('Frame Image', f.image, (v) => (f.image = v)),
+                inputField('Frame No.', f.frameNo, (v) => (f.frameNo = v)),
+                inputField('Label', f.label, (v) => (f.label = v)),
+                inputField('Note', f.note, (v) => (f.note = v)),
+                inputField('Linked Project ID', f.projectId, (v) => (f.projectId = v)),
+                inputField('Timestamp', f.timestamp, (v) => (f.timestamp = v)),
+                inputField('Tilt (deg)', String(f.tilt), (v) => (f.tilt = parseFloat(v) || 0), { type: 'number' }),
+              ]),
+            ])
+          );
+        });
+        return wrap;
+      }
+
+      function renderCraft() {
+        const wrap = el('div');
+        state.craftChapters.forEach((c) => {
+          wrap.appendChild(
+            el('div', { class: 'card' }, [
+              el('div', { class: 'grid-2' }, [
+                inputField('Code', c.code, (v) => (c.code = v)),
+                inputField('Eyebrow', c.eyebrow, (v) => (c.eyebrow = v)),
+                inputField('Title', c.title, (v) => (c.title = v)),
+                inputField('Tools Line', c.tools, (v) => (c.tools = v)),
+                inputField('Description', c.description, (v) => (c.description = v), { type: 'textarea', full: true }),
+              ]),
+            ])
+          );
+        });
+        return wrap;
+      }
+
+      function render() {
+        panel.innerHTML = '';
+        if (!state) return;
+        if (activeTab === 'projects') panel.appendChild(renderProjects());
+        else if (activeTab === 'profile') panel.appendChild(renderProfile());
+        else if (activeTab === 'contact') panel.appendChild(renderContact());
+        else if (activeTab === 'craft') panel.appendChild(renderCraft());
+      }
+
+      document.querySelectorAll('.tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('is-active', b === btn));
+          render();
+        });
+      });
+
+      saveBtn.addEventListener('click', saveAll);
+      document.getElementById('reloadBtn').addEventListener('click', async () => {
+        if (dirty && !confirm('Discard unsaved edits?')) return;
+        try {
+          if (mode === 'local') await loadLocal();
+          else await loadGitHub();
+          toast('Reloaded latest data');
+        } catch (err) {
+          toast('Reload failed: ' + err.message);
+        }
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem(TOKEN_KEY);
+        token = '';
+        appView.classList.add('hidden');
+        loginView.classList.remove('hidden');
+        publishBanner.classList.add('hidden');
+      });
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.classList.add('hidden');
+        token = tokenInput.value.trim();
+        if (!token) return;
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Connecting...';
+        try {
+          await loadGitHub();
+          if (rememberInput.checked) localStorage.setItem(TOKEN_KEY, token);
+          else localStorage.removeItem(TOKEN_KEY);
+        } catch (err) {
+          loginError.textContent = 'Could not connect: ' + err.message + '. Check that the token has Contents Read & Write access to ' + REPO + '.';
+          loginError.classList.remove('hidden');
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.textContent = 'Connect & Open Studio';
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (!appView.classList.contains('hidden') && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          saveAll();
+        }
+      });
+
+      (async function init() {
+        if (await detectLocalMode()) {
+          mode = 'local';
+          await loadLocal();
+          return;
+        }
+        mode = 'github';
+        const saved = localStorage.getItem(TOKEN_KEY);
+        if (saved) {
+          token = saved;
+          try {
+            await loadGitHub();
+            return;
+          } catch {
+            localStorage.removeItem(TOKEN_KEY);
+            token = '';
+          }
+        }
+        loginView.classList.remove('hidden');
+      })();
+    </script>
+  </body>
+</html>
