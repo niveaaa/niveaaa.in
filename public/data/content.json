@@ -46,28 +46,26 @@
     {
       "id": "crimson-velvet",
       "index": "01",
-      "title": "Crimson Velvet",
-      "subtitle": "Official Music Video",
-      "client": "Kuro / Sony Music",
-      "director": "Hana Takahashi",
-      "category": "Music Video",
+      "title": "Tera Nasha",
+      "subtitle": "random",
+      "client": "-",
+      "director": "-",
+      "category": "Experimental",
       "year": "2026",
-      "runtime": "03:48",
+      "runtime": "00:20",
       "durationSec": 228,
       "fps": 24,
-      "aspect": "2.39:1",
+      "aspect": "1:1",
       "format": "35mm Kodak 500T",
-      "role": "Lead Editor & Online",
+      "role": "Editor",
       "suite": [
-        "Premiere Pro",
-        "DaVinci Resolve",
         "After Effects"
       ],
       "accent": "#9E1B1E",
-      "image": "/images/cut-crimson-velvet.jpg",
-      "videoUrl": "",
-      "synopsis": "A nocturnal backstage portrait cut to half-time snare hits and sudden silence. Match-cuts between breathing silhouettes turn a single theater corridor into a fever dream.",
-      "notes": "Every verse breathes on 4-second holds before colliding into 6-frame flash transitions timed to tape-stop audio stems.",
+      "image": "/images/tera-nasha-thumb.png",
+      "videoUrl": "https://vimeo.com/1257574847",
+      "synopsis": "Random subjects edited in AE inspired by @alogy.aep. Music - 'Tera Nasha' by The Bilz & Kashif.",
+      "notes": "3D Slides and zooms.",
       "cutMarkers": [
         0.06,
         0.14,
@@ -83,11 +81,9 @@
         0.94
       ],
       "tags": [
-        "Match Cuts",
-        "Halation Grade",
-        "35mm Scan"
+        "-"
       ],
-      "featuredSpan": "wide"
+      "featuredSpan": "standard"
     },
     {
       "id": "cobalt-drift",
