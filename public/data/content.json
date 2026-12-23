@@ -1,0 +1,398 @@
+{
+  "profile": {
+    "moniker": "NAUMAN",
+    "displayName": "Nauman",
+    "fullTitle": "Nauman — Video Editor & Visual Storyteller",
+    "tagline": "Rhythm cut by hand. Color graded on intuition.",
+    "location": "Delhi / Noida",
+    "locationShort": "DELHI / NOIDA, IN",
+    "availability": "Booking Q1 2027",
+    "email": "starader47@gmail.com",
+    "portrait": "/images/nauman-portrait.jpg",
+    "showreelUrl": "",
+    "reelYear": "2026–27",
+    "reelDuration": "02:14",
+    "credits": [
+      "SONY MUSIC",
+      "A24 LABS",
+      "MAISON KITSUNÉ",
+      "DAZED STUDIO",
+      "NOWNESS",
+      "PRADA FRAME",
+      "BOILER ROOM",
+      "I-D MAGAZINE",
+      "GENTLE MONSTER",
+      "SUB POP"
+    ],
+    "socials": [
+      {
+        "label": "Instagram",
+        "handle": "@__nauman.aspx",
+        "href": "https://www.instagram.com/__nauman.aspx/"
+      },
+      {
+        "label": "Email",
+        "handle": "starader47@gmail.com",
+        "href": "mailto:starader47@gmail.com"
+      },
+      {
+        "label": "Showreel",
+        "handle": "Selected Cuts",
+        "href": "#cuts"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "crimson-velvet",
+      "index": "01",
+      "title": "Crimson Velvet",
+      "subtitle": "Official Music Video",
+      "client": "Kuro / Sony Music",
+      "director": "Hana Takahashi",
+      "category": "Music Video",
+      "year": "2026",
+      "runtime": "03:48",
+      "durationSec": 228,
+      "fps": 24,
+      "aspect": "2.39:1",
+      "format": "35mm Kodak 500T",
+      "role": "Lead Editor & Online",
+      "suite": [
+        "Premiere Pro",
+        "DaVinci Resolve",
+        "After Effects"
+      ],
+      "accent": "#9E1B1E",
+      "image": "/images/cut-crimson-velvet.jpg",
+      "videoUrl": "",
+      "synopsis": "A nocturnal backstage portrait cut to half-time snare hits and sudden silence. Match-cuts between breathing silhouettes turn a single theater corridor into a fever dream.",
+      "notes": "Every verse breathes on 4-second holds before colliding into 6-frame flash transitions timed to tape-stop audio stems.",
+      "cutMarkers": [
+        0.06,
+        0.14,
+        0.21,
+        0.29,
+        0.37,
+        0.48,
+        0.54,
+        0.63,
+        0.72,
+        0.81,
+        0.89,
+        0.94
+      ],
+      "tags": [
+        "Match Cuts",
+        "Halation Grade",
+        "35mm Scan"
+      ],
+      "featuredSpan": "wide"
+    },
+    {
+      "id": "cobalt-drift",
+      "index": "02",
+      "title": "Mikasa",
+      "subtitle": "Attack on Titan",
+      "client": "-",
+      "director": "-",
+      "category": "Experimental",
+      "year": "2026",
+      "runtime": "00:11",
+      "durationSec": 252,
+      "fps": 24,
+      "aspect": "4:3",
+      "format": "-",
+      "role": "Editor & Sound Cut",
+      "suite": [
+        "After Effects"
+      ],
+      "accent": "#7A1A20",
+      "image": "/images/vlcsnap-2026-12-23-15h08m37s220.png",
+      "videoUrl": "https://vimeo.com/1257541636",
+      "synopsis": "Edited as a personal hobby. Adobe After Effects 2022, inspired by @kfzx 'Fubuki' edit.\nMusic - 'the kill 2' by 2muchmotion and Lex Amarni",
+      "notes": "Basic movements and text animations.",
+      "cutMarkers": [
+        0.08,
+        0.19,
+        0.31,
+        0.42,
+        0.57,
+        0.66,
+        0.75,
+        0.86,
+        0.93
+      ],
+      "tags": [
+        "Motion Graphics",
+        "Slow Shutter"
+      ],
+      "featuredSpan": "standard"
+    },
+    {
+      "id": "morning-dew",
+      "index": "03",
+      "title": "Morning Dew",
+      "subtitle": "Autumn Fragrance Film",
+      "client": "Atelier Verre",
+      "director": "Claire Beaumont",
+      "category": "Commercial",
+      "year": "2026",
+      "runtime": "01:30",
+      "durationSec": 90,
+      "fps": 24,
+      "aspect": "1.66:1",
+      "format": "16mm Kodachrome",
+      "role": "Editor & Finishing Colorist",
+      "suite": [
+        "DaVinci Resolve",
+        "Premiere Pro"
+      ],
+      "accent": "#B58952",
+      "image": "/images/cut-morning-dew.jpg",
+      "videoUrl": "",
+      "synopsis": "Unrushed tactile study of light, glass, and celluloid. Edited like flipping through a linen-bound photography monograph at dawn.",
+      "notes": "Built custom film-gate weave and subtle ivory lift so the shadows hold warmth on both OLED cinema screens and mobile feeds.",
+      "cutMarkers": [
+        0.12,
+        0.25,
+        0.41,
+        0.58,
+        0.74,
+        0.88
+      ],
+      "tags": [
+        "Editorial Pacing",
+        "Color Grading",
+        "Sound Design"
+      ],
+      "featuredSpan": "standard"
+    },
+    {
+      "id": "star-static",
+      "index": "04",
+      "title": "Star Static",
+      "subtitle": "Monochrome Short Film",
+      "client": "Nowness Commission",
+      "director": "Mina Cho",
+      "category": "Experimental",
+      "year": "2025",
+      "runtime": "05:06",
+      "durationSec": 306,
+      "fps": 18,
+      "aspect": "4:3",
+      "format": "B&W Tri-X + CRT Rescan",
+      "role": "Editor, VFX & Rescan Artist",
+      "suite": [
+        "After Effects",
+        "DaVinci Resolve"
+      ],
+      "accent": "#9FB3FF",
+      "image": "/images/cut-star-static.jpg",
+      "videoUrl": "",
+      "synopsis": "Portraits filmed off a curved phosphor monitor, re-captured through optical glass filters. High-contrast silver grain meets razor-sharp kinetic subtitles.",
+      "notes": "Printed 240 key stills onto transparency sheets, physically stamped them with crop marks, and re-shot the sequence at 18fps.",
+      "cutMarkers": [
+        0.05,
+        0.13,
+        0.22,
+        0.28,
+        0.39,
+        0.47,
+        0.59,
+        0.68,
+        0.79,
+        0.87,
+        0.95
+      ],
+      "tags": [
+        "CRT Rescan",
+        "18fps Print",
+        "Kinetic Type"
+      ],
+      "featuredSpan": "wide"
+    },
+    {
+      "id": "oxblood-runway",
+      "index": "05",
+      "title": "Oxblood Runway",
+      "subtitle": "FW26 Campaign Film",
+      "client": "Maison Kō",
+      "director": "Tomasz Zielinski",
+      "category": "Editorial",
+      "year": "2026",
+      "runtime": "02:05",
+      "durationSec": 125,
+      "fps": 25,
+      "aspect": "16:9",
+      "format": "ARRI Alexa Mini LF",
+      "role": "Lead Editor",
+      "suite": [
+        "Premiere Pro",
+        "DaVinci Resolve"
+      ],
+      "accent": "#8C1519",
+      "image": "/images/cut-oxblood-runway.jpg",
+      "videoUrl": "",
+      "synopsis": "Minimalist architecture sliced by stark burgundy walls and shutter-drag silhouettes. Sharp jump cuts choreographed strictly to heel strikes and breathing.",
+      "notes": "Rejected traditional runway music in favor of stripped percussive foley—wool rustle, flash recycle whine, and low room tone.",
+      "cutMarkers": [
+        0.09,
+        0.17,
+        0.28,
+        0.44,
+        0.53,
+        0.67,
+        0.76,
+        0.9
+      ],
+      "tags": [
+        "Fashion Film",
+        "Foley Rhythm",
+        "Shutter Drag"
+      ],
+      "featuredSpan": "standard"
+    },
+    {
+      "id": "tape-archive",
+      "index": "06",
+      "title": "Tape Archive 094",
+      "subtitle": "Documentary Vignette",
+      "client": "Dazed Studio",
+      "director": "Nauman & Kenji",
+      "category": "Editorial",
+      "year": "2025",
+      "runtime": "03:24",
+      "durationSec": 204,
+      "fps": 24,
+      "aspect": "1.85:1",
+      "format": "Super 8 + Digital",
+      "role": "Director / Editor",
+      "suite": [
+        "Premiere Pro",
+        "After Effects",
+        "DaVinci Resolve"
+      ],
+      "accent": "#C2383D",
+      "image": "/images/cut-tape-archive.jpg",
+      "videoUrl": "",
+      "synopsis": "An intimate portrait of analog collectors, cassette dubbers, and bedroom film archivists preserving forgotten 1990s mixtapes.",
+      "notes": "Framed archival inserts inside clean desktop-window borders inspired by early editing suites and contact sheets.",
+      "cutMarkers": [
+        0.07,
+        0.18,
+        0.27,
+        0.36,
+        0.49,
+        0.61,
+        0.73,
+        0.84,
+        0.92
+      ],
+      "tags": [
+        "Archival",
+        "Super 8",
+        "Mixed Aspect"
+      ],
+      "featuredSpan": "standard"
+    }
+  ],
+  "contactFrames": [
+    {
+      "id": "cf-1",
+      "frameNo": "31A",
+      "label": "CRIMSON CORRIDOR",
+      "note": "tungsten halation test",
+      "image": "/images/cut-crimson-velvet.jpg",
+      "projectId": "crimson-velvet",
+      "tilt": -2.4,
+      "accent": "#9E1B1E",
+      "timestamp": "00:42:18"
+    },
+    {
+      "id": "cf-2",
+      "frameNo": "32A",
+      "label": "YAMANOTE 02:14",
+      "note": "slow shutter plate",
+      "image": "/images/cut-cobalt-drift.jpg",
+      "projectId": "cobalt-drift",
+      "tilt": 1.8,
+      "accent": "#3458C5",
+      "timestamp": "02:14:09"
+    },
+    {
+      "id": "cf-3",
+      "frameNo": "33A",
+      "label": "SILVER GLINT",
+      "note": "crt phosphor rescan",
+      "image": "/images/cut-star-static.jpg",
+      "projectId": "star-static",
+      "tilt": -1.5,
+      "accent": "#9FB3FF",
+      "timestamp": "03:07:22"
+    },
+    {
+      "id": "cf-4",
+      "frameNo": "34A",
+      "label": "BOLEX STUDY",
+      "note": "morning key daylight",
+      "image": "/images/cut-morning-dew.jpg",
+      "projectId": "morning-dew",
+      "tilt": 2.2,
+      "accent": "#B58952",
+      "timestamp": "06:31:04"
+    },
+    {
+      "id": "cf-5",
+      "frameNo": "35A",
+      "label": "GALLERY SLICE",
+      "note": "fw26 look 04 select",
+      "image": "/images/cut-oxblood-runway.jpg",
+      "projectId": "oxblood-runway",
+      "tilt": -2.1,
+      "accent": "#8C1519",
+      "timestamp": "14:18:11"
+    },
+    {
+      "id": "cf-6",
+      "frameNo": "36A",
+      "label": "DESK LOG 094",
+      "note": "cassette & lightbox",
+      "image": "/images/cut-tape-archive.jpg",
+      "projectId": "tape-archive",
+      "tilt": 1.6,
+      "accent": "#C2383D",
+      "timestamp": "23:55:19"
+    }
+  ],
+  "craftChapters": [
+    {
+      "code": "01 / RHYTHM",
+      "title": "Offline Cutting & Musicality",
+      "eyebrow": "FRAME-ACCURATE INTUITION",
+      "description": "Every edit starts with breath, silence, and physical momentum. I assemble without distractions first—letting eyes, gestures, and percussive transients tell me exactly where to drop the blade.",
+      "tools": "Premiere Pro · Avid · Custom Audio Stems"
+    },
+    {
+      "code": "02 / TEXTURE",
+      "title": "Analog Finishing & Color",
+      "eyebrow": "PRINT EMULATION & HALATION",
+      "description": "Digital footage often feels too clinical. I build restrained film print curves, optical halation, subtle gate weave, and authentic Tri-X or Kodachrome grain so frames feel held in your hands.",
+      "tools": "DaVinci Resolve · FilmBox · Dehancer"
+    },
+    {
+      "code": "03 / GRAPHICS",
+      "title": "Editorial Title & Motion",
+      "eyebrow": "TYPOGRAPHY AS CINEMATOGRAPHY",
+      "description": "Magazine-grade serif lockups, viewfinder metadata, subtle CRT scanlines, and tactile torn-paper transitions integrated inside the frame rather than slapped on top.",
+      "tools": "After Effects · TouchDesigner · Blender"
+    },
+    {
+      "code": "04 / ARCHIVE",
+      "title": "Soundscapes & Delivery",
+      "eyebrow": "THEATRICAL TO SOCIAL CUTDOWNS",
+      "description": "Layered foley risers, tape-stop cuts, and master finishing across 4K ProRes theatrical reels, 16mm rescans, and vertical editorial cuts engineered for zero compromise.",
+      "tools": "ProRes 4444 · ACEScct · Stereo / Atmos Prep"
+    }
+  ]
+}
