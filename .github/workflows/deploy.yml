@@ -33,6 +33,12 @@ jobs:
       - name: Build static site
         run: npm run build
 
+      - name: Preserve existing static paths and CNAME
+        run: |
+          if [ -f CNAME ]; then cp -f CNAME dist/CNAME; fi
+          if [ -d timetable ]; then cp -r timetable dist/timetable; fi
+          if [ -d twink ]; then cp -r twink dist/twink; fi
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
